@@ -1,0 +1,441 @@
+/* 1. Links ((...)) and brackets */
+
+.blind-link-text {
+  cursor: text !important;
+  color: var(--link-color);
+}
+
+a.blind-link {
+  color: var(--link-color);
+  cursor: pointer !important;
+}
+
+.blind-link-text:hover,
+a.blind-link:hover {
+  color: var(--link-color-hover);
+}
+
+/* The underline uses text-decoration, like native links: the same distance from the text and the same thickness.
+   Variables (set by the plugin settings):
+     --blind-underline-rest / --blind-underline-hover    none | underline
+     --blind-underline-style-rest / -style-hover         solid | dashed | dotted
+     --blind-underline-color                             line color
+     --blind-underline-thickness                         as in the theme by default
+     --blind-underline-offset                            as in the theme by default */
+.blind-link-text,
+a.blind-link {
+  text-decoration-line: var(--blind-underline-rest, none) !important;
+  text-decoration-style: var(--blind-underline-style-rest, solid) !important;
+  text-decoration-color: var(--blind-underline-color, var(--interactive-accent)) !important;
+  text-decoration-thickness: var(--blind-underline-thickness, var(--link-decoration-thickness, auto)) !important;
+  text-underline-offset: var(--blind-underline-offset, auto) !important;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+
+.blind-link-text:hover,
+a.blind-link:hover {
+  text-decoration-line: var(--blind-underline-hover, underline) !important;
+  text-decoration-style: var(--blind-underline-style-hover, dashed) !important;
+}
+
+/* 2. Embeds !((...)) */
+
+/* Block container of an embed */
+span.blind-embed-native-container {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Position of a note embed: always applied, also with embed-strict */
+/* Only the embed of a note itself: images and PDF files inside the embedded note are not affected */
+.blind-embed-native-container.blind-embed-kind-md > .internal-embed,
+.blind-embed-native-container.blind-embed-kind-md > p > .internal-embed {
+  display: block !important;
+  margin: 0 !important;
+  position: relative;
+}
+
+/* Side line and indent of a note embed.
+   ":not(.embed-strict *)": not applied in the strict embed style of the Minimal theme, which has no line at all */
+.blind-embed-native-container.blind-embed-kind-md:not(.embed-strict *) > .internal-embed,
+.blind-embed-native-container.blind-embed-kind-md:not(.embed-strict *) > p > .internal-embed {
+  padding: 0 0 0 10px !important;
+  /* The line has the color of blind links: the link color of the theme or the custom one (section 6) */
+  /* Line style from the plugin settings */
+  border-left-width: 2px !important;
+  border-left-style: var(--blind-embed-line-style, dashed) !important;
+  border-left-color: var(--blind-embed-line-color, var(--link-color)) !important;
+}
+
+/* Outer margins of the parent paragraph */
+.markdown-rendered p:has(> .blind-embed-native-container.blind-embed-kind-md):not(.embed-strict *) {
+  margin-top: 0.1em !important;
+  margin-bottom: 0.1em !important;
+  margin-block: 0.1em !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.blind-embed-native-container .markdown-embed-title {
+  cursor: pointer !important;
+}
+
+/* No outer margins inside the embedded note */
+.blind-embed-native-container .markdown-embed-content {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.blind-embed-native-container:not(.embed-strict *) .markdown-embed-content p {
+  margin-top: 0.1em !important;
+  margin-bottom: 0.1em !important;
+}
+
+.blind-embed-native-container:not(.embed-strict *) .markdown-embed-content > *:first-child {
+  margin-top: 0 !important;
+}
+
+.blind-embed-native-container:not(.embed-strict *) .markdown-embed-content > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* 3. Fold arrows */
+
+.blind-embed-native-container .collapse-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer !important;
+  color: var(--text-faint);
+  user-select: none;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+  z-index: 10;
+}
+
+.blind-embed-native-container .collapse-indicator svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+  transform: rotate(90deg);
+  transition: transform 0.15s ease;
+  pointer-events: none;
+}
+
+/* Shown on hover */
+.blind-embed-native-container h1:hover .collapse-indicator,
+.blind-embed-native-container h2:hover .collapse-indicator,
+.blind-embed-native-container h3:hover .collapse-indicator,
+.blind-embed-native-container h4:hover .collapse-indicator,
+.blind-embed-native-container h5:hover .collapse-indicator,
+.blind-embed-native-container h6:hover .collapse-indicator,
+.blind-embed-native-container li.has-blind-nested:hover > .collapse-indicator {
+  opacity: 1;
+}
+
+.blind-embed-native-container .collapse-indicator:hover {
+  color: var(--text-muted);
+}
+
+/* Collapsed */
+.blind-embed-native-container .collapse-indicator.is-collapsed {
+  opacity: 1 !important;
+  color: var(--interactive-accent, var(--text-accent)) !important;
+}
+
+.blind-embed-native-container .collapse-indicator.is-collapsed svg {
+  transform: rotate(0deg) !important;
+}
+
+.blind-embed-native-container li.is-collapsed::marker {
+  color: var(--interactive-accent, var(--text-accent)) !important;
+}
+
+/* 4. Position of fold arrows */
+
+/* Headings */
+.blind-embed-native-container h1,
+.blind-embed-native-container h2,
+.blind-embed-native-container h3,
+.blind-embed-native-container h4,
+.blind-embed-native-container h5,
+.blind-embed-native-container h6 {
+  position: relative;
+}
+
+/* Compact heading margins, not in the strict embed style */
+.blind-embed-native-container:not(.embed-strict *) h1,
+.blind-embed-native-container:not(.embed-strict *) h2,
+.blind-embed-native-container:not(.embed-strict *) h3,
+.blind-embed-native-container:not(.embed-strict *) h4,
+.blind-embed-native-container:not(.embed-strict *) h5,
+.blind-embed-native-container:not(.embed-strict *) h6 {
+  margin-top: 0.1em !important;
+  margin-bottom: 0.1em !important;
+}
+
+.blind-embed-native-container h1 .collapse-indicator,
+.blind-embed-native-container h2 .collapse-indicator,
+.blind-embed-native-container h3 .collapse-indicator,
+.blind-embed-native-container h4 .collapse-indicator,
+.blind-embed-native-container h5 .collapse-indicator,
+.blind-embed-native-container h6 .collapse-indicator {
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* List items */
+.blind-embed-native-container li.has-blind-nested {
+  position: relative;
+}
+
+/* Bullet list */
+.blind-embed-native-container ul > li.has-blind-nested > .collapse-indicator {
+  position: absolute;
+  left: -1.4em;
+  top: 0.7em;
+  transform: translateY(-50%);
+}
+
+/* Numbered list */
+.blind-embed-native-container ol > li.has-blind-nested > .collapse-indicator {
+  position: absolute;
+  left: -2.4em;
+  top: 0.7em;
+  transform: translateY(-50%);
+}
+
+/* 5. Other rules.
+   Keep this section after section 2: the callout rule must follow "> *:first-child", they have equal specificity */
+
+/* Unresolved links in Reading view and in properties.
+   In the editor Obsidian's own rules for .is-unresolved do it */
+a.blind-link.is-unresolved,
+.blind-metadata-link .metadata-link-inner.is-unresolved {
+  color: var(--link-unresolved-color, var(--text-muted));
+  opacity: var(--link-unresolved-opacity, 0.7);
+  filter: var(--link-unresolved-filter, none);
+}
+
+a.blind-link.is-unresolved:hover,
+.blind-metadata-link .metadata-link-inner.is-unresolved:hover {
+  opacity: 1;
+  color: var(--link-color-hover);
+}
+
+/* "Display text" hint: inactive, like the native one */
+.suggestion-item.blind-suggest-placeholder {
+  opacity: 0.5;
+}
+
+.suggestion-item.blind-suggest-placeholder.is-selected {
+  background-color: transparent;
+}
+
+/* Block suggestion: lines wrap, with a gap between them */
+.suggestion-item .blind-block-line {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.suggestion-item .blind-block-line + .blind-block-line {
+  margin-top: 0.7em;
+}
+
+/* Heading suggestion: level H1..H6 on the right */
+.suggestion-item .blind-heading-level {
+  color: var(--text-accent);
+  font-size: var(--font-ui-smaller);
+}
+
+/* Live Preview: a rendered link behaves like a link */
+.blind-link-text.blind-link-rendered {
+  cursor: pointer !important;
+}
+
+/* The paragraph that MarkdownRenderer puts around an embed adds no gap */
+.blind-embed-native-container > p {
+  margin: 0 !important;
+}
+
+/* A callout inside an embed does not stick to the block above it */
+.blind-embed-native-container:not(.embed-strict *) .markdown-embed-content .callout {
+  margin-top: 0.6em !important;
+}
+
+/* While ((link)) is edited in a property, the native suggestion ("Type [[ to link note") is hidden */
+body:has(.blind-prop-popup) .suggestion-container:not(.blind-prop-popup),
+body:has(.metadata-input-longtext.blind-link-field:focus) .suggestion-container:not(.blind-prop-popup) {
+  display: none !important;
+}
+
+/* Live Preview: a native embed is a separate editor block, its line is at the edge and the indent comes after it.
+   A blind embed is inside an editor line, where the indent comes before it. So the embed is moved left by the indent,
+   and the indent is added after the line. --blind-line-pad is the real indent, measured by the plugin */
+.markdown-source-view.mod-cm6 .cm-line > .blind-embed-native-container.blind-embed-kind-md:not(.embed-strict *) {
+  margin-inline-start: calc(-1 * var(--blind-line-pad, 0px)) !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-line > .blind-embed-native-container.blind-embed-kind-md:not(.embed-strict *) > p > .internal-embed,
+.markdown-source-view.mod-cm6 .cm-line > .blind-embed-native-container.blind-embed-kind-md:not(.embed-strict *) > .internal-embed {
+  padding-inline-start: var(--blind-line-pad, 10px) !important;
+}
+
+/* Reading view: an embedded heading or block. In a native embed the text is in .markdown-preview-sizer, and themes
+   limit its width ("readable line length"). A blind embed of a heading or block has no such wrapper,
+   so the same rule is repeated for its text. The embed of a whole file has the wrapper and is not affected */
+.markdown-preview-view.is-readable-line-width .blind-embed-native-container .markdown-embed-content > .markdown-preview-view > :not(.markdown-preview-sizer) {
+  max-width: var(--max-width);
+  width: var(--line-width);
+  margin-inline: var(--content-margin) !important;
+}
+
+/* 6. Custom color of blind links (setting).
+   Only the link variables of blind links are changed, so all rules, Obsidian's own ones included, take the color
+   from them, and unresolved links stay dimmed */
+body.blind-link-custom-color .blind-link-text,
+body.blind-link-custom-color a.blind-link,
+body.blind-link-custom-color .blind-metadata-link .metadata-link-inner {
+  --link-color: var(--blind-link-custom-color);
+  --link-color-hover: var(--blind-link-custom-color);
+  --link-unresolved-color: var(--blind-link-custom-color);
+  --blind-underline-color: var(--blind-link-custom-color);
+}
+
+/* Side line of embeds. It has its own variable, so that native links inside an embed keep their color */
+body.blind-link-custom-color .blind-embed-native-container {
+  --blind-embed-line-color: var(--blind-link-custom-color);
+}
+
+/* 7. Settings tab */
+/* Controls do not shrink: the description wraps instead */
+.blind-setting-row {
+  align-items: center;
+}
+
+/* Controls are centered vertically */
+.blind-setting-row .setting-item-control {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-self: center;
+  align-items: center;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.blind-setting-row .setting-item-control > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Constant width of the lists */
+.blind-setting-row .blind-setting-dropdown {
+  width: 11em;
+  min-width: 11em;
+  max-width: 11em;
+  text-overflow: ellipsis;
+}
+
+/* The place of the color picker is always reserved */
+.blind-setting-row .blind-setting-picker {
+  flex: 0 0 auto;
+}
+
+.blind-setting-row .blind-setting-picker.blind-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Empty place in rows without a color picker: all controls are in one line */
+.blind-setting-row .blind-setting-spacer {
+  flex: 0 0 auto;
+  width: 0;
+  height: 1px;
+}
+
+/* Embed line "None": the same line, but transparent, so the text does not move */
+body.blind-embed-line-hidden .blind-embed-native-container.blind-embed-kind-md:not(.embed-strict *) > .internal-embed,
+body.blind-embed-line-hidden .blind-embed-native-container.blind-embed-kind-md:not(.embed-strict *) > p > .internal-embed {
+  border-left-color: transparent !important;
+}
+
+/* The reset button is as wide as the lists */
+.blind-setting-row .blind-setting-button {
+  justify-content: center;
+}
+
+/* 8. Blind backlinks panel. The rest comes from the native search classes */
+.blind-backlinks .blind-backlinks-header,
+.blind-backlinks .blind-backlinks-empty {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  padding: var(--size-4-2) var(--size-4-2) var(--size-4-3);
+}
+
+.blind-backlinks .search-result-file-match {
+  cursor: pointer;
+}
+
+/* 9. Embeds of files (PDF, images, media, canvas, bases).
+   Border, padding and size come from Obsidian and the theme. In Live Preview a blind embed is inside an editor line,
+   whose line-height and white-space break the PDF toolbar: they are reset here */
+.cm-line > .blind-embed-native-container:not(.blind-embed-kind-md) {
+  white-space: normal;
+  line-height: normal;
+}
+
+/* PDF: the toolbar keeps its height, and only the pages scroll. Without it the page area takes the height
+   of the whole document, squeezes the toolbar and cannot be scrolled */
+.blind-embed-kind-pdf > .pdf-embed {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.blind-embed-kind-pdf > .pdf-embed > .pdf-toolbar {
+  flex: 0 0 auto;
+}
+
+.blind-embed-kind-pdf > .pdf-embed > .pdf-container {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.blind-embed-kind-pdf .pdf-content-container,
+.blind-embed-kind-pdf .pdf-viewer-container {
+  height: 100%;
+  min-height: 0;
+}
+
+.blind-embed-kind-pdf .pdf-viewer-container {
+  overflow: auto;
+}
+
+/* 10. Suggestions */
+/* Typed display text: the first item of the alias suggestion */
+.suggestion-item .suggestion-title.blind-suggest-typed {
+  font-weight: 600;
+}
+
+/* Suggestion for a property. left, top and min-width are set by the plugin */
+body > .suggestion-container.mod-property-value.blind-prop-popup {
+  position: fixed;
+  z-index: 1000;
+  max-width: min(560px, 90vw);
+}
+
+body > .suggestion-container.blind-prop-popup > .suggestion {
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+/* 11. Properties: the native field is hidden while the link is shown instead of it */
+.metadata-input-longtext.blind-field-hidden {
+  display: none !important;
+}

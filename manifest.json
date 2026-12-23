@@ -1,0 +1,10 @@
+{
+	"id": "blind-link",
+	"name": "Blind Link",
+	"version": "1.0.0",
+	"minAppVersion": "1.8.7",
+	"description": "Create links and embeds that stay hidden from Graph view. Keep regular links for the connections that matter, and use blind links for easy navigation between secondary notes.",
+	"author": "PhoenixBirdy",
+	"authorUrl": "https://github.com/PhoenixBirdy",
+	"isDesktopOnly": true
+}
