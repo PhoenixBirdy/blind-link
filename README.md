@@ -59,6 +59,7 @@ After the plugin is published in the community directory: **Settings → Communi
 ## Good to know
 
 - The plugin is for desktop only. It is tested on Windows 11; macOS and Linux have not been tested yet.
+- Tested and works with the **Minimal Theme**; another themes not tested yet.
 - Obsidian does not index blind links. They are not in Graph view, and not in the built-in Backlinks and Outgoing links panels.
 - Without the plugin, `((Note))` is shown as plain text. Your notes are not damaged.
 - The plugin edits your notes only to update blind links after a rename, to add a block ID when you choose a block, and to keep the quotes around blind links in properties. Updates after a rename follow the Obsidian setting **Automatically update internal links**.
