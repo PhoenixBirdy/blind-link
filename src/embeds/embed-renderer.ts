@@ -35,6 +35,8 @@ export class EmbedRenderer {
 		const kind = embedKindOf(file, token.path);
 		wrapper.dataset.blindKind = kind;
 		wrapper.classList.add('blind-embed-kind-' + kind);
+		// The paragraph around a note embed has its own margins in styles.css
+		if (kind === 'md' && wrapper.parentElement?.matches('p')) wrapper.parentElement.classList.add('blind-embed-parent');
 
 		// Protection from recursion: what is already open above, or is the note itself, is not opened again
 		const { chain, root } = this.getChain(wrapper.parentElement, ctx.sourcePath);

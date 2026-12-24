@@ -6,7 +6,7 @@ import type { LinkToken } from '../core/parser';
 import { resolveBlindTargetAny } from '../core/resolver';
 import type BlindLinkPlugin from '../main';
 import { allDocuments, forEachWindow, getSourcePathFor } from '../workspace';
-import { FIELD, singleLink } from './property-dom';
+import { FIELD, singleLink, updateNativeSuggest } from './property-dom';
 import { selectFieldText, setCaretOffset } from './selection';
 
 const LINK = ':scope > .blind-metadata-link';
@@ -167,6 +167,7 @@ export class PropertyLinks {
 		this.findAll('.blind-link-field').forEach((field) => field.classList.remove('blind-link-field'));
 		this.findAll(`.${HIDDEN}`).forEach((field) => field.classList.remove(HIDDEN));
 		this.findAll('.blind-metadata-link').forEach((link) => link.remove());
+		allDocuments(this.app).forEach(updateNativeSuggest);
 	}
 }
 

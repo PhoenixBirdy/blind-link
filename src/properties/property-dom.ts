@@ -12,6 +12,16 @@ export function propertyKeyOf(field: HTMLElement): string | null {
 	return field.closest('.metadata-property')?.getAttribute('data-property-key') ?? null;
 }
 
+/**
+ * Marks the window while a blind link is edited in a property: styles.css hides the native suggestion then.
+ * Must be called after every change of the focus, of the class "blind-link-field" and of the popup.
+ */
+export function updateNativeSuggest(doc: Document): void {
+	const editing = !!doc.activeElement?.matches(`${FIELD}.blind-link-field`);
+	const popupOpen = !!doc.querySelector('.blind-prop-popup');
+	doc.body.classList.toggle('blind-hide-native-suggest', editing || popupOpen);
+}
+
 /** The field itself, or its replacement if Obsidian has created it again. */
 export function liveField(field: HTMLElement, key: string | null): HTMLElement | null {
 	if (field.isConnected) return field;

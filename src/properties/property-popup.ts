@@ -10,7 +10,7 @@ import { renderSuggestItem } from '../suggest/render';
 import { LINK_HINTS, isFileModeQuery } from '../suggest/types';
 import type { SuggestItem } from '../suggest/types';
 import { getFileFor } from '../workspace';
-import { fieldOf, propertyKeyOf, swallow } from './property-dom';
+import { fieldOf, propertyKeyOf, swallow, updateNativeSuggest } from './property-dom';
 import { ensureSelection, getSelectionOffsets, setCaretOffset, setSelectionOffsets } from './selection';
 
 export interface PropertyLinkContext {
@@ -104,6 +104,7 @@ export class PropertyPopup {
 			return;
 		}
 		field.classList.toggle('blind-link-field', (field.textContent ?? '').includes('(('));
+		updateNativeSuggest(field.ownerDocument);
 		const context = propertyLinkContext(field);
 		if (!context) {
 			this.close();
@@ -155,6 +156,7 @@ export class PropertyPopup {
 		}
 		field.ownerDocument.body.appendChild(container);
 		this.el = container;
+		updateNativeSuggest(field.ownerDocument);
 		this.position(field, container);
 	}
 
@@ -259,9 +261,11 @@ export class PropertyPopup {
 	}
 
 	private removeEl(): void {
+		const doc = this.el?.ownerDocument;
 		this.el?.remove();
 		this.el = null;
 		this.rows = [];
+		if (doc) updateNativeSuggest(doc);
 	}
 
 	close(): void {

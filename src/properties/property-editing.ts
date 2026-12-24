@@ -8,7 +8,7 @@ import type BlindLinkPlugin from '../main';
 import type { SuggestItem } from '../suggest/types';
 import { forEachWindow } from '../workspace';
 import type { FrontmatterQuotes } from './frontmatter-quotes';
-import { fieldOf, liveField, propertyKeyOf, singleLink, swallow } from './property-dom';
+import { fieldOf, liveField, propertyKeyOf, singleLink, swallow, updateNativeSuggest } from './property-dom';
 import { hasClosedLink } from './property-links';
 import { PropertyPopup, propertyLinkContext } from './property-popup';
 import type { PropertyLinkContext } from './property-popup';
@@ -85,6 +85,7 @@ export class PropertyEditing {
 				// Marked at once, so that the native suggestion does not flash
 				const field = fieldOf(e.target);
 				if (field?.textContent?.includes('((')) field.classList.add('blind-link-field');
+				updateNativeSuggest(win.document);
 			},
 			true,
 		);
@@ -92,6 +93,7 @@ export class PropertyEditing {
 			win,
 			'focusout',
 			(e) => {
+				updateNativeSuggest(win.document);
 				if (!fieldOf(e.target)) return;
 				popup.scheduleBlurClose();
 				this.quotes.markEdited();
@@ -166,8 +168,6 @@ export class PropertyEditing {
 	}
 
 	private insertText(field: HTMLElement, insert: string): void {
-		// execCommand keeps undo and fires "input"; there is no other API for contenteditable that does it
-		if (field.ownerDocument.execCommand('insertText', false, insert)) return;
 		const text = field.textContent ?? '';
 		const pos = getSelectionOffsets(field)?.start ?? text.length;
 		field.textContent = text.slice(0, pos) + insert + text.slice(pos);

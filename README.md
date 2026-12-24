@@ -48,7 +48,7 @@ In a property, put the link in quotes, as with regular links: `up: "((Note))"`.
 
 ### From Obsidian
 
-After the plugin is published in the community directory: **Settings → Community plugins → Browse**, search for **Blind Link**, then install and enable it.
+Open **Settings → Community plugins → Browse**, search for **Blind Link**, then install and enable it.
 
 ### Manually
 
@@ -59,11 +59,12 @@ After the plugin is published in the community directory: **Settings → Communi
 ## Good to know
 
 - The plugin is for desktop only. It is tested on Windows 11; macOS and Linux have not been tested yet.
-- Tested and works with the **Minimal Theme**; another themes not tested yet.
+- It is tested with the **Minimal** theme. Other themes have not been tested yet.
 - Obsidian does not index blind links. They are not in Graph view, and not in the built-in Backlinks and Outgoing links panels.
 - Without the plugin, `((Note))` is shown as plain text. Your notes are not damaged.
 - The plugin edits your notes only to update blind links after a rename, to add a block ID when you choose a block, and to keep the quotes around blind links in properties. Updates after a rename follow the Obsidian setting **Automatically update internal links**.
 - Support for blind links in the properties of pop-out windows is new. If something does not work there, please open an issue.
+- The plugin reads the list of files in your vault. It needs the list to suggest notes, to update blind links and to find blind backlinks.
 - The plugin does not use the network and does not collect any data.
 
 ## Development
@@ -98,7 +99,7 @@ The source code is in `src`:
 | `settings`, `i18n` | Settings tab and translations |
 | `debug` | Debug commands; not included in the release |
 
-To release a new version, run `npm version patch` (or `minor`, `major`) and `git push --follow-tags`. GitHub Actions builds the plugin and creates a draft release; publish it on GitHub.
+To release a new version, describe it in `CHANGELOG.md`, commit, then run `npm version patch` (or `minor`, `major`) and `git push --follow-tags`. GitHub Actions builds the plugin and creates a draft release with this description; publish it on GitHub.
 
 Found a bug or have an idea? [Open an issue](https://github.com/PhoenixBirdy/blind-link/issues).
 

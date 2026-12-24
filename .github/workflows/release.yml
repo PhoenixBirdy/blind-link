@@ -44,7 +44,12 @@ jobs:
               run: |
                   tag="${GITHUB_REF#refs/tags/}"
 
+                  # Description of the release: the section of this version in CHANGELOG.md
+                  awk -v heading="## $tag" '{ sub(/\r$/, "") } /^## / { found = ($0 == heading); next } found' CHANGELOG.md > notes.md
+                  if grep -q '[^[:space:]]' notes.md; then notes=(--notes-file notes.md); else notes=(--generate-notes); fi
+
                   gh release create "$tag" \
                     --title="$tag" \
+                    "${notes[@]}" \
                     --draft \
                     main.js manifest.json ${{ steps.styles.outputs.exists == 'true' && 'styles.css' || '' }}
