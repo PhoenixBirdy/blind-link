@@ -1,6 +1,6 @@
 {
 	"name": "blind-link",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Obsidian plugin: links and embeds that stay hidden from Graph view",
 	"main": "main.js",
 	"type": "module",
