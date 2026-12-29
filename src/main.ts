@@ -8,6 +8,7 @@ import { EmbedRenderer } from './embeds/embed-renderer';
 import { FrontmatterQuotes } from './properties/frontmatter-quotes';
 import { PropertyEditing } from './properties/property-editing';
 import { PropertyLinks } from './properties/property-links';
+import { rerenderCanvasCards } from './reading/canvas-cards';
 import { refreshReadingLinks } from './reading/link-status';
 import { ReadingMode } from './reading/reading-mode';
 import { setPlugin } from './runtime';
@@ -50,6 +51,8 @@ export default class BlindLinkPlugin extends Plugin {
 		// Reading view
 		const reading = new ReadingMode(this.app, this.embeds, () => this.scheduleReadingRefresh());
 		this.registerMarkdownPostProcessor((element, ctx) => reading.process(element, ctx));
+		// At startup the cards are drawn after the plugin is loaded, so there is nothing to draw again
+		if (this.app.workspace.layoutReady) rerenderCanvasCards(this.app);
 
 		// Properties
 		const quotes = new FrontmatterQuotes(this);
@@ -80,6 +83,7 @@ export default class BlindLinkPlugin extends Plugin {
 		this.embeds?.unload();
 		clearAppearance(this.app, this.settings);
 		setPlugin(null);
+		rerenderCanvasCards(this.app);
 	}
 
 	async loadSettings(): Promise<void> {

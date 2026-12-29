@@ -1,8 +1,11 @@
-import type { App, Plugin, TFile, View } from 'obsidian';
+import type { App, Plugin, TFile, View, WorkspaceRoot } from 'obsidian';
 
 /** Documents of the main window and of all pop-out windows. */
 export function allDocuments(app: App): Document[] {
-	const docs = new Set([app.workspace.rootSplit.doc]);
+	// Plugins are loaded before the layout: at startup rootSplit is still null, and only the main window exists
+	const root = app.workspace.rootSplit as WorkspaceRoot | null;
+	if (!root) return [activeDocument];
+	const docs = new Set([root.doc]);
 	app.workspace.iterateAllLeaves((leaf) => {
 		const doc = leaf.view?.containerEl?.ownerDocument;
 		if (doc) docs.add(doc);
